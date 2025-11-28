@@ -1,2 +1,7 @@
-articles.sql
 compose.yaml
+Dockerfile
+README.md
+vendor
+db
+.gitignore
+.dockerignore

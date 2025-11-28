@@ -1,6 +1,9 @@
 <?php
 
-require_once __DIR__ . '/../db-provider/providers.php';
+namespace App\Models;
+
+use App\Core\DbProvider\DbConnection;
+use App\Core\DbProvider\DbProviders;
 
 class ArticleModel
 {

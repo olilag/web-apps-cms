@@ -1,9 +1,6 @@
 <?php
 
-interface DbProvider
-{
-    public function create_connection(): DbConnection;
-}
+namespace App\Core\DbProvider;
 
 interface DbConnection
 {
@@ -18,16 +15,4 @@ interface DbConnection
     public function close();
     public function prepare(string $query): PreparedStatement;
     public int|string $insert_id { get; }
-}
-
-interface PreparedStatement
-{
-    public function bind_param(string $types, ...$values);
-    public function execute();
-    public function get_result(): QueryResult;
-}
-
-interface QueryResult
-{
-    public function fetch_assoc();
 }

@@ -1,6 +1,8 @@
 <?php
 
-require_once __DIR__ . '/interface.php';
+namespace App\Core\DbProvider;
+
+use Exception;
 
 class DbProviders
 {
@@ -8,11 +10,9 @@ class DbProviders
     {
         switch ($provider) {
             case "mysqli":
-                require_once __DIR__ . '/mysqli/provider.php';
-                return new MySQLiProvider();
+                return new Mysqli\MySQLiProvider();
             case "pgsql":
-                require_once __DIR__ . '/pgsql/provider.php';
-                return new PgSQLProvider();
+                return new Pgsql\PgSQLProvider();
             default:
                 throw new Exception("Unsupported DB provider");
         }

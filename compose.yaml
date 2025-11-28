@@ -6,7 +6,7 @@ services:
   #  ports:
   #    - "3306:3306"
   #  volumes:
-  #    - "./articles-mysql.sql:/docker-entrypoint-initdb.d/1.sql"
+  #    - "./db/articles-mysql.sql:/docker-entrypoint-initdb.d/1.sql"
   #    - maria_data:/var/lib/mysql
   db:
     image: postgres
@@ -15,8 +15,8 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - "./articles-pgsql.sql:/docker-entrypoint-initdb.d/init.sql"
-      - postgres_data:/var/lib/postgresql/data/
+      - "./db/articles-pgsql.sql:/docker-entrypoint-initdb.d/init.sql"
+      - postgres_data:/var/lib/postgresql
 
   app:
     build:
