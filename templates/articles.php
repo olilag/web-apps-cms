@@ -14,35 +14,39 @@
         </dialog>
         <div id="content">
             <h1>Article list</h1>
-            <div id="list-head">
-                <span id="article-name">Article name</span>
-                <span id="number-dislikes" class="right">Dislikes</span>
-                <span id="number-likes" class="right">Likes</span>
-            </div>
             <div id="articles">
-                <ul>
-                    <?php
-                    $counter = 0;
-                    while ($row = $result->fetch_assoc()) {
-                        $style = $counter < 10 ? "block" : "none";
-                        ?>
-                        <li style="display: <?= $style; ?>" data-likes="<?= $row['likes']; ?>"
-                            data-dislikes="<?= $row['dislikes']; ?>">
-                            <?= htmlspecialchars($row['name']); ?>
-                            <span class="article-buttons">
-                                <span class="likes"><?= $row['likes']; ?></span>
-                                <span class="dislikes"><?= $row['dislikes']; ?></span>
-                                <a href="article/<?= $row['id']; ?>" class="show">Show</a>
-                                <a href="article-edit/<?= $row['id']; ?>" class="edit">Edit</a>
-                                <button class="red delete" data-id="<?= $row['id']; ?>">Delete</button>
-                            </span>
-                        </li>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Article name</th>
+                            <th scope="col">Likes</th>
+                            <th scope="col">Dislikes</th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
                         <?php
-                        $counter++;
-                    }
-
-                    ?>
-                </ul>
+                        $counter = 0;
+                        while ($row = $result->fetch_assoc()) {
+                            $style = $counter < 10 ? "table-row" : "none";
+                            ?>
+                            <tr style="display: <?= $style; ?>" data-likes="<?= $row['likes']; ?>"
+                                data-dislikes="<?= $row['dislikes']; ?>">
+                                <th scope="row"><?= htmlspecialchars($row['name']); ?></th>
+                                <td><?= $row['likes']; ?></th>
+                                <td><?= $row['dislikes']; ?></th>
+                                <td><a href="article/<?= $row['id']; ?>" class="show">Show</a></th>
+                                <td><a href="article-edit/<?= $row['id']; ?>" class="edit">Edit</a></th>
+                                <td><button class="red delete" data-id="<?= $row['id']; ?>">Delete</button></th>
+                            </tr>
+                            <?php
+                            $counter++;
+                        }
+                        ?>
+                    </tbody>
+                </table>
             </div>
             <div id="articles-buttons">
                 <div class="left">

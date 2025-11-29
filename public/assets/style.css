@@ -1,4 +1,3 @@
-
 /*:root {
 
 }*/
@@ -26,7 +25,7 @@
     backdrop-filter: blur(2px);
 }
 
-/* article list*/
+/* article table */
 #content {
     min-width: 540px;
     max-width: 650px;
@@ -37,44 +36,45 @@
 }
 
 #articles {
-    border-top: 2px solid black;
-    border-bottom: 2px solid black;
     margin-bottom: 15px;
     min-height: 400px;
 }
 
-#articles ul {
-    list-style-type: none;
-    padding: 0;
+#articles table {
+    table-layout: fixed;
+    margin: 10px auto;
+    border-collapse: collapse;
+    border-bottom: 2px solid black;
 }
 
-#articles ul li {
-    display: block;
-    margin: 20px 0;
+#articles thead {
+    border-bottom: 2px solid black;
 }
 
-.article-buttons {
-    float: right;
-    margin-right: 20px;
-    min-width: 170px;
-    max-width: 360px;
+#articles th,
+#articles td {
+    padding: 0.3em;
 }
 
-.article-buttons a {
-    margin-left: 20px;
-    margin-right: 20px;
+#articles tr> :nth-child(1) {
+    text-align: left;
+    width: 50%;
 }
 
-.dislikes {
-    margin-left: 25px;
+#articles tr> :nth-child(2),
+#articles tr> :nth-child(3) {
+    text-align: center;
+    width: 10%;
 }
 
-#number-likes {
-    margin-right: 5px;
+#articles tr> :nth-child(4),
+#articles tr> :nth-child(5),
+#articles tr> :nth-child(6) {
+    text-align: center;
 }
 
-#number-dislikes {
-    margin-right: 213px;
+#articles tbody tr:nth-child(odd) {
+    background-color: #eeeeee;
 }
 
 /* links */
