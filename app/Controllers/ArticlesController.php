@@ -7,6 +7,8 @@ use App\Core\Route;
 use App\Models\ArticleModel;
 use App\Views\ArticlesView;
 
+use function strlen;
+
 class ArticlesController extends Controller
 {
     private ArticleModel $model;
@@ -34,7 +36,7 @@ class ArticlesController extends Controller
     public function newArticle()
     {
         $name = filter_input(INPUT_POST, 'name');
-        if ($name === null || !$name || \strlen($name) > 32) {
+        if ($name === null || !$name || strlen($name) > 32) {
             $this->fail(400, 'Invalid article name');
         }
 

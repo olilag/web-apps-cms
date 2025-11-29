@@ -6,6 +6,8 @@ use Exception;
 use ReflectionClass;
 use ReflectionMethod;
 
+use function count;
+
 class Router
 {
     private const string ARGUMENT_INVALID = "@{([^{}]*?[^A-Za-z][^{}]*?)}@";
@@ -42,7 +44,7 @@ class Router
     {
         if (preg_match_all(self::ARGUMENT_FIND, $path, $args)) {
             $args = array_fill_keys(array_keys(array_flip($args[1])), true);
-            if (\count($args) !== $method->getNumberOfParameters()) {
+            if (count($args) !== $method->getNumberOfParameters()) {
                 throw new Exception("Method '{$method->class}::{$method->name}' does not have same amount of arguments as provided path '$path'");
             }
 

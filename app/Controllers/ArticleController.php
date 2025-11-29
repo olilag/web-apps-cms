@@ -7,6 +7,8 @@ use App\Core\Route;
 use App\Models\ArticleModel;
 use App\Views\ArticleView;
 
+use function strlen;
+
 class ArticleController extends Controller
 {
     private ArticleModel $model;
@@ -52,11 +54,11 @@ class ArticleController extends Controller
             $this->fail(400, "Invalid article id");
         }
         $name = filter_input(INPUT_POST, 'name');
-        if ($name === null || !$name || \strlen($name) > 32) {
+        if ($name === null || !$name || strlen($name) > 32) {
             $this->fail(400, 'Invalid article name');
         }
         $content = filter_input(INPUT_POST, 'content');
-        if ($content === null || $content === false || \strlen($content) > 1024) {
+        if ($content === null || $content === false || strlen($content) > 1024) {
             $this->fail(400, 'Invalid article content');
         }
 
