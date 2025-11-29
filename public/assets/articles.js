@@ -91,7 +91,7 @@ function redrawCurrentPage() {
 
 async function deleteArticle(event) {
   try {
-    const articleId = event.target.parentElement.id;
+    const articleId = event.target.dataset.id;
     const deleteUrl = window.location.origin + "/article/" + articleId;
     const response = await fetch(deleteUrl, { method: "DELETE" });
     if (!response.ok) {
@@ -121,18 +121,17 @@ function reOrder(articles) {
 }
 
 function orderArticlesByLikes(articles) {
-  orderArticles(articles, true);
+  orderArticles(articles, "likes");
 }
 
 function orderArticlesByDislikes(articles) {
-  orderArticles(articles, false);
+  orderArticles(articles, "dislikes");
 }
 
-function orderArticles(articles, likes) {
-  data_index = likes ? 0 : 1;
+function orderArticles(articles, property) {
   articles.sort((a, b) => {
-    value_a = Number(a.children[0].children[data_index].innerText);
-    value_b = Number(b.children[0].children[data_index].innerText);
+    value_a = Number(a.dataset[property]);
+    value_b = Number(b.dataset[property]);
     return value_b - value_a;
   });
   reOrder(articles);

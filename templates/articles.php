@@ -25,18 +25,19 @@
                     $counter = 0;
                     while ($row = $result->fetch_assoc()) {
                         $style = $counter < 10 ? "block" : "none";
-                        echo "<li style=\"display: $style;\">";
-                        echo htmlspecialchars($row['name']);
                         ?>
-                        <span class="article-buttons" id="<?= $row['id']; ?>"> <!-- use data-id -->
-                            <span class="likes"><?= $row['likes']; ?></span>
-                            <span class="dislikes"><?= $row['dislikes']; ?></span>
-                            <a href="article/<?= $row['id']; ?>" class="show">Show</a>
-                            <a href="article-edit/<?= $row['id']; ?>" class="edit">Edit</a>
-                            <button class="red delete">Delete</button>
-                        </span>
+                        <li style="display: <?= $style; ?>" data-likes="<?= $row['likes']; ?>"
+                            data-dislikes="<?= $row['dislikes']; ?>">
+                            <?= htmlspecialchars($row['name']); ?>
+                            <span class="article-buttons">
+                                <span class="likes"><?= $row['likes']; ?></span>
+                                <span class="dislikes"><?= $row['dislikes']; ?></span>
+                                <a href="article/<?= $row['id']; ?>" class="show">Show</a>
+                                <a href="article-edit/<?= $row['id']; ?>" class="edit">Edit</a>
+                                <button class="red delete" data-id="<?= $row['id']; ?>">Delete</button>
+                            </span>
+                        </li>
                         <?php
-                        echo "</li>";
                         $counter++;
                     }
 
